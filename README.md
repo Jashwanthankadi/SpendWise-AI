@@ -1,108 +1,362 @@
-# SpendWise AI
+# SpendWise AI – Intelligent Expense Analyzer
 
-AI-powered personal spending intelligence and financial simulation platform.
-Built per the project plan: deterministic analytics → behavioral profiling →
-ML anomaly detection & forecasting → the What-If Simulator / Financial Time
-Machine → AI narration on top of all of it.
+An AI-powered personal spending intelligence and financial simulation platform that helps users understand their spending habits, detect unusual transactions, forecast future expenses, and make better financial decisions.
 
-Full architecture rationale lives in `spendwise_ai_project_plan.md` (the
-companion planning document). This README is just "how do I run it."
+SpendWise AI combines deterministic financial analytics, behavioural profiling, machine learning, financial simulations, and AI-generated explanations in one platform.
 
-## What's implemented
+## Key Features
 
-- **Backend** (`/backend`) — FastAPI + SQLAlchemy + Pandas/scikit-learn.
-  Every module from the plan is implemented and covered by an end-to-end
-  smoke test (`backend/tests/smoke_test.py`): auth, transactions/CSV
-  import/synthetic seeding, dashboard analytics, behavioral scoring,
-  Isolation Forest anomaly detection, forecasting with backtest evaluation,
-  subscription detection, goals, the What-If Simulator + Time Machine, and
-  the AI insight engine + assistant (both with a template fallback when no
-  `ANTHROPIC_API_KEY` is set, so the app works fully offline).
-- **Frontend** (`/frontend`) — Next.js 15 (App Router) + TypeScript +
-  Tailwind + Recharts. Pages: login/signup, dashboard, What-If Simulator,
-  Financial Time Machine, goals, insights, and the AI assistant chat.
+### 1. User Authentication
+- User registration and login.
+- Secure access to personal financial data.
+- Individual user accounts.
 
-## Quick start (local, no Docker)
+### 2. Transaction Management
+- Add and manage income and expense transactions.
+- Import transactions using CSV files.
+- Generate sample financial data for testing.
+- Organise transactions by category, merchant, and payment method.
 
-### 1. Backend
+### 3. Financial Dashboard
+- View income, expenses, and savings.
+- Analyse spending by category.
+- Understand financial trends through visual charts.
+- Monitor overall financial activity.
+
+### 4. Behavioural Spending Analysis
+- Analyse user spending patterns.
+- Calculate behavioural spending scores.
+- Identify spending habits and trends.
+
+### 5. Machine Learning Anomaly Detection
+- Detect unusual spending activities using Isolation Forest.
+- Identify transactions that differ from normal spending patterns.
+- Highlight potentially abnormal financial activity.
+
+### 6. Expense Forecasting
+- Predict future expenses using historical transaction data.
+- Evaluate forecasting performance using backtesting.
+- Provide forecasts based on available financial history.
+
+### 7. Subscription Detection
+- Identify recurring payment patterns.
+- Help users understand regular subscription expenses.
+
+### 8. Financial Goals
+- Create and manage savings goals.
+- Track progress towards financial targets.
+- Understand how spending changes affect goal feasibility.
+
+### 9. What-If Financial Simulator
+- Adjust spending across different categories.
+- Simulate possible financial decisions.
+- View changes in savings, savings rate, and future financial projections.
+- Understand how spending adjustments can affect financial goals.
+
+### 10. Financial Time Machine
+- Select a historical date range.
+- Apply hypothetical spending changes to past transactions.
+- Compare actual financial outcomes with simulated outcomes.
+- Understand how different financial decisions could have affected savings.
+
+### 11. AI Insights and Assistant
+- Generate explanations of financial insights.
+- Ask questions about spending and financial activity.
+- Receive AI-generated narration based on calculated financial results.
+- Use a deterministic template fallback when an Anthropic API key is not configured.
+
+## Technology Stack
+
+### Frontend
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- Recharts
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- Pandas
+- Scikit-learn
+
+### Database
+- SQLite for local development
+- PostgreSQL for Docker-based deployment
+
+### AI and Machine Learning
+- Isolation Forest for anomaly detection
+- Machine learning-based expense forecasting
+- Behavioural spending analysis
+- Anthropic API for AI-generated explanations (optional)
+
+### Development and Deployment
+- Git and GitHub
+- Docker
+- Docker Compose
+- VS Code
+
+## Project Architecture
+
+The project follows a modular frontend-backend architecture.
+
+```text
+SpendWise-AI/
+│
+├── backend/
+│   ├── app/
+│   │   └── ...
+│   ├── tests/
+│   │   └── smoke_test.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── app/
+│   ├── package.json
+│   └── ...
+│
+├── docker-compose.yml
+├── .gitignore
+├── README.md
+├── spendwise_ai_project_plan.md
+└── SpendWise_Indian_Hyderabad_Sample.csv
+```
+
+The backend handles authentication, transaction processing, financial calculations, machine learning, forecasting, and AI services.
+
+The frontend provides the user interface, dashboards, visualisations, financial simulations, and AI assistant.
+
+## Getting Started
+
+Follow these instructions to run SpendWise AI on your local machine.
+
+### Prerequisites
+
+Install the following tools before starting:
+
+- Python
+- Node.js and npm
+- Git
+- VS Code (optional)
+- Docker Desktop (only if using Docker)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Jashwanthankadi/SpendWise-AI.git
+cd SpendWise-AI
+```
+
+### 2. Run the Backend
+
+Open a terminal in the project directory.
+
+Navigate to the backend folder:
 
 ```bash
 cd backend
-python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment on Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+For Windows Command Prompt:
+
+```cmd
+venv\Scripts\activate
+```
+
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-# optional: cp .env.example .env and fill in ANTHROPIC_API_KEY, SECRET_KEY, etc.
-# without a .env, it runs on SQLite with dev defaults — good enough to try it out.
+Start the FastAPI backend:
 
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-Runs on `http://127.0.0.1:8000`. Interactive API docs at `/docs`.
+The backend will run at:
 
-Verify everything works end-to-end:
-```bash
-python tests/smoke_test.py
-```
+http://127.0.0.1:8000
 
-### 2. Frontend
+Interactive API documentation:
 
-In a second terminal:
+http://127.0.0.1:8000/docs
+
+### 3. Run the Frontend
+
+Open a second terminal.
+
+Navigate to the frontend folder from the project root:
 
 ```bash
 cd frontend
+```
+
+Install the dependencies:
+
+```bash
 npm install
-cp .env.local.example .env.local   # points at http://127.0.0.1:8000 by default
+```
+
+If the project includes the `.env.local.example` file, copy it to `.env.local`:
+
+Windows:
+
+```cmd
+copy .env.local.example .env.local
+```
+
+Linux/macOS:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Runs on `http://127.0.0.1:3000`. Sign up, tick "Populate with sample data,"
-and you'll land on a fully populated dashboard immediately.
+The frontend will run at:
 
-## Quick start (Docker)
+http://localhost:3000
+
+Open the URL in your browser to access SpendWise AI.
+
+## Running with Docker
+
+SpendWise AI can also be started using Docker Compose.
+
+Make sure Docker Desktop is installed and running.
+
+From the project root, execute:
 
 ```bash
 docker compose up --build
 ```
 
-Backend on `:8000`, frontend on `:3000`, Postgres on `:5432`. Set
-`ANTHROPIC_API_KEY` in your shell before running if you want real
-LLM-generated narratives instead of the template fallback.
+The services will be available at:
 
-## Trying the hero feature
+| Service | Address |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+| PostgreSQL | localhost:5432 |
 
-1. Sign up with sample data enabled (or import your own CSV under
-   Transactions → the `/api/transactions/import-csv` endpoint).
-2. Go to **What-If Simulator** — drag any category slider and watch net
-   savings, savings rate, and the 6-month trajectory update live, alongside
-   how it changes your goal feasibility.
-3. Go to **Time Machine** — pick a category, a hypothetical % change, and a
-   real historical date range, and see what your actual savings *would have
-   been* had you made that change. Everything there is explicitly labeled
-   hypothetical.
+Stop the containers using:
 
-## Notes on the AI layer
+```bash
+docker compose down
+```
 
-`ANTHROPIC_API_KEY` is optional everywhere. Without it, `/api/insights` and
-`/api/assistant/ask` still work — they return the same structured, correct
-numbers, just phrased by a simple deterministic template instead of Claude.
-This is intentional: it demonstrates the plan's core architectural rule (the
-LLM only ever explains a number that was already computed; it's never the
-source of the number) even in a fully offline environment.
+## Testing
 
-## CSV import format
+The backend includes an end-to-end smoke test.
 
-Flexible column order, case-insensitive headers. Required: `date`, `amount`,
-`type` (`income`/`expense`). Optional: `category`, `merchant`, `description`,
-`payment_method`. Dates accepted as `YYYY-MM-DD`, `MM/DD/YYYY`, or
-`DD/MM/YYYY`.
+From the backend directory, run:
 
-## Known limitations (by design, see plan section 19)
+```bash
+python tests/smoke_test.py
+```
 
-- Single currency per user, no multi-user/household accounts, no live bank
-  integration (Plaid etc.) — all explicitly out of scope per the plan to keep
-  the project realistically buildable by one developer.
-- Anomaly detection and forecasting both degrade gracefully (documented
-  minimum-data thresholds) rather than producing unreliable output on thin
-  data — this is intentional, not a bug, if you see "insufficient data"
-  responses on a brand-new account before seeding/importing history.
+This test helps verify the main backend workflows, including authentication, transactions, analytics, behavioural scoring, anomaly detection, forecasting, goals, simulations, and AI services.
+
+## Sample Data
+
+The project includes a sample CSV file:
+
+`SpendWise_Indian_Hyderabad_Sample.csv`
+
+It can be used to explore transaction import and financial analysis features.
+
+The CSV import supports flexible column ordering and case-insensitive headers.
+
+Required columns:
+- `date`
+- `amount`
+- `type` (`income` or `expense`)
+
+Optional columns:
+- `category`
+- `merchant`
+- `description`
+- `payment_method`
+
+Supported date formats:
+- `YYYY-MM-DD`
+- `MM/DD/YYYY`
+- `DD/MM/YYYY`
+
+## AI Configuration
+
+SpendWise AI supports optional integration with the Anthropic API.
+
+To enable AI-generated narratives, configure the `ANTHROPIC_API_KEY` environment variable using your own API key.
+
+Without this key, the AI insights and assistant features use a deterministic template fallback.
+
+This design ensures that the financial calculations are performed by the application's analytics layer. The AI layer explains the calculated results rather than acting as the source of financial numbers.
+
+Never upload API keys, passwords, or secret environment files to GitHub.
+
+## Important Design Principles
+
+- Financial calculations are performed by deterministic application logic.
+- Machine learning is used for anomaly detection and forecasting.
+- AI is used to explain calculated financial insights.
+- Financial simulations are clearly identified as hypothetical.
+- Forecasting and anomaly detection account for minimum-data requirements.
+
+## Known Limitations
+
+- Single-currency support per user.
+- No multi-user household accounts.
+- No direct bank account integration such as Plaid.
+- Forecasting and anomaly detection depend on sufficient historical transaction data.
+- AI-generated narratives require an Anthropic API key; otherwise, template-based explanations are used.
+
+These limitations are intentional design decisions to keep the project practical and achievable while demonstrating its core financial intelligence features.
+
+## Future Enhancements
+
+Possible future improvements include:
+
+- Multi-currency financial analysis.
+- Advanced financial forecasting models.
+- More detailed spending recommendations.
+- Additional financial visualisations.
+- Bank integration.
+- Improved personalised financial insights.
+
+## Project Documentation
+
+For the complete architecture, design decisions, and development rationale, refer to:
+
+`spendwise_ai_project_plan.md`
+
+## Author
+
+**Jashwanth Ankadi**
+
+GitHub: https://github.com/Jashwanth2469
+
+LinkedIn: https://www.linkedin.com/in/jashwanthi-ankadi-496a0832b/
+
+---
+
+**SpendWise AI – Understand Your Spending. Simulate Your Future. Make Smarter Financial Decisions.**
