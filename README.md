@@ -357,6 +357,6 @@ GitHub: https://github.com/Jashwanth2469
 
 LinkedIn: https://www.linkedin.com/in/jashwanthi-ankadi-496a0832b/
 
----
+--
 
 **SpendWise AI – Understand Your Spending. Simulate Your Future. Make Smarter Financial Decisions.**
