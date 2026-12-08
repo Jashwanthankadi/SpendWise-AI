@@ -353,7 +353,7 @@ For the complete architecture, design decisions, and development rationale, refe
 
 **Jashwanth Ankadi**
 
-GitHub: https://github.com/Jashwanth2469
+GitHub: https://github.com/Jashwanthankadi
 
 LinkedIn: https://www.linkedin.com/in/jashwanthi-ankadi-496a0832b/
 
